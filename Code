@@ -1,0 +1,46 @@
+# Install zbar (needed for QR decoding in Colab)
+!apt-get install -y libzbar0
+
+import gradio as gr
+import qrcode
+from pyzbar.pyzbar import decode
+from PIL import Image
+import cv2
+import numpy as np
+
+# -------- QR Code Generator --------
+def generate_qr(data):
+    qr = qrcode.QRCode(version=1, box_size=10, border=5)
+    qr.add_data(data)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color="black", back_color="white")
+    
+    # Convert PIL image -> NumPy array (so Gradio can render it)
+    img = img.convert("RGB")
+    img_np = np.array(img)
+    return img_np
+
+# -------- QR Code Scanner --------
+def scan_qr(uploaded_img):
+    img = Image.fromarray(uploaded_img)
+    decoded_objects = decode(img)
+    results = [obj.data.decode("utf-8") for obj in decoded_objects]
+    return results if results else ["No QR code found"]
+
+# -------- Gradio UI --------
+with gr.Blocks() as demo:
+    gr.Markdown("## 📱 QR Code Generator & Scanner (Colab Compatible)")
+    
+    with gr.Tab("Generate QR"):
+        text_input = gr.Textbox(label="Enter text or link")
+        qr_output = gr.Image(label="Generated QR Code")
+        gen_btn = gr.Button("Generate")
+        gen_btn.click(generate_qr, inputs=text_input, outputs=qr_output)
+    
+    with gr.Tab("Scan QR"):
+        img_input = gr.Image(label="Upload QR Code", type="numpy")
+        scan_output = gr.Textbox(label="Decoded Text/Link")
+        scan_btn = gr.Button("Scan")
+        scan_btn.click(scan_qr, inputs=img_input, outputs=scan_output)
+
+demo.launch()
