@@ -1,0 +1,19 @@
+QR Code Generator & Scanner (Colab Compatible)
+This project provides a simple and interactive tool to generate and scan QR codes using Python and Gradio.
+
+✅ Generate QR Codes from text, URLs, or any input.
+
+✅ Scan QR Codes from uploaded images and extract embedded text/links.
+
+✅ Fully Google Colab compatible – no extra setup required.
+
+✅ Uses qrcode, pyzbar, PIL, OpenCV, and Gradio for an intuitive GUI.
+
+Perfect for learning, quick demos, or integrating QR functionality into larger projects.
+
+Tech Stack
+
+Python 
+Gradio  (for GUI)
+OpenCV + Pyzbar (for scanning)
+QRCode library (for generating)
